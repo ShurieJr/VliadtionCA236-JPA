@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{/fragments/head :: head}"></head>
+<body>
+<header th:replace="~{/fragments/navbar :: header}"></header>
+<h1>Register new Student</h1>
+<div class="container">
+<form  th:object="${student}" method="post"
+       th:action="@{/student/register}">
+    <div class="mb-3">
+        <label for="name" class="form-label">Student Name</label>
+        <input type="text" class="form-control" id="name" th:field="*{name}" />
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></span>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" th:field="*{email}"/>
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"  style="color:red"></span>
+    </div>
+    <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" class="form-control" id="age" th:field="*{age}"/>
+        <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}"  style="color:red"></span>
+    </div>
+    <div class="mb-3">
+        <label  class="form-label" for="city">City</label>
+        <input type="text" class="form-control" id="city" th:field="*{address.city}"/>
+        <span th:if="${#fields.hasErrors('address.city')}" th:errors="*{address.city}"  style="color:red"></span>
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="street">Street</label>
+        <input type="text" class="form-control" id="street" th:field="*{address.street}"/>
+        <span th:if="${#fields.hasErrors('address.street')}" th:errors="*{address.street}"  style="color:red"></span>
+
+    </div>
+    <div class="mb-3">
+        <label  class="form-label" for="courses">Course</label>
+        <input type="text" class="form-control" id="courses" th:field="*{courses}">
+        <span th:if="${#fields.hasErrors('courses')}" th:errors="*{courses}"  style="color:red"></span>
+
+    </div>
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+</div>
+
+
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+</body>
+</html>

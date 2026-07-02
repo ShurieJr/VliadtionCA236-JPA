@@ -1,0 +1,9 @@
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/studentdb
+#    username: ca236
+#    password: root
+#    driver-class-name: org.postgresql.Driver
+#  jpa:
+#    hibernate:
+#      ddl-auto: update

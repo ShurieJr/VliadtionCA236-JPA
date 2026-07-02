@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{/fragments/head :: head}"></head>
+<body>
+<header th:replace="~{/fragments/navbar :: header}"></header>
+
+<h1 style="color:blue" th:text="${message}"></h1>
+
+<a class="btn btn-primary" th:href="@{/student/new}">Register New Student</a>
+<h4>List of Students</h4>
+<table class="table table-bordered" th:if="${not #lists.isEmpty(students)}">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.age}"></td>
+        <td>
+            <a th:href="@{/student/edit/{id}(id=${student.id})}" class="btn btn-warning">edit</a>
+
+            <form th:action="@{/student/delete/{id}(id=${student.id})}" method="post">
+                <button type="submit" class="btn btn-danger">delete</button>
+            </form></td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(students)}" style="color:red"> No students yet.</p>
+
+</div>
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+</body>
+</html>
